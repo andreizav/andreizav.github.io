@@ -43,6 +43,10 @@
     document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
     ['about', 'open', 'install', 'note'].forEach((id, i) => { document.getElementById(id).textContent = texts[lang][i]; });
   }
+  // Without the app some browsers ignore the fallback address of the link: go to Google Play from here.
+  document.getElementById('open').addEventListener('click', () => {
+    setTimeout(() => { if (!document.hidden) location.href = document.getElementById('install').href; }, 1500);
+  });
   if (!/Android/.test(navigator.userAgent)) document.getElementById('open').hidden = true;
 </script>
 </body>
