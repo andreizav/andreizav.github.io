@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Israel LPG Finder</title>
+<meta property="og:title" content="Israel LPG Finder">
+<meta property="og:description" content="Газовые заправки Израиля: цены, карта, маршрут">
+<meta property="og:image" content="https://andreizav.github.io/lpg/icon.png">
+<meta property="og:url" content="https://andreizav.github.io/lpg/">
+<link rel="icon" href="icon.png">
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; font: 18px/1.5 system-ui, sans-serif; background: light-dark(#f4f7f6, #0d1513); color: light-dark(#14201d, #e8f0ee); }
+  main { max-width: 22rem; padding: 1.5rem; text-align: center; }
+  img { border-radius: 22%; }
+  h1 { font-size: 1.5rem; margin: 1rem 0 .25rem; }
+  p { margin: 0 0 1.5rem; }
+  a { display: block; padding: .9rem 1rem; border-radius: .9rem; margin-top: .75rem; font-weight: 600; text-decoration: none; color: light-dark(#0f766e, #5eead4); border: 1px solid; }
+  a[hidden] { display: none; }
+  a.main { background: #0f766e; color: #fff; border-color: #0f766e; }
+  small { display: block; margin-top: 1.5rem; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" width="96" height="96" alt="">
+  <h1>Israel LPG Finder</h1>
+  <p id="about">LPG stations in Israel: prices, map and route.</p>
+  <a class="main" id="open" href="intent://andreizav.github.io/lpg/#Intent;scheme=https;package=com.andreizav.lpgfinder;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.andreizav.lpgfinder;end">Open the app</a>
+  <a id="install" href="https://play.google.com/store/apps/details?id=com.andreizav.lpgfinder">Install from Google Play</a>
+  <small id="note">For Android phones only. While the app is being tested, first accept the invitation you received by email.</small>
+</main>
+<script>
+  const texts = {
+    ru: ['Газовые заправки Израиля: цены, карта и маршрут.', 'Открыть приложение', 'Установить из Google Play', 'Только для телефонов Android. Пока идёт тест, сначала примите приглашение из письма.'],
+    he: ['תחנות גפ״מ בישראל: מחירים, מפה ומסלול.', 'פתיחת האפליקציה', 'התקנה מ־Google Play', 'לטלפוני Android בלבד. בזמן הבדיקה יש לאשר קודם את ההזמנה שנשלחה במייל.'],
+  };
+  const lang = navigator.language.slice(0, 2).replace('iw', 'he');
+  if (texts[lang]) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    ['about', 'open', 'install', 'note'].forEach((id, i) => { document.getElementById(id).textContent = texts[lang][i]; });
+  }
+  if (!/Android/.test(navigator.userAgent)) document.getElementById('open').hidden = true;
+</script>
+</body>
+</html>

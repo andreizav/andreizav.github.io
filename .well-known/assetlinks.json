@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.andreizav.lpgfinder",
+      "sha256_cert_fingerprints": [
+        "A3:63:C1:BB:C3:AB:02:60:49:3A:E8:FA:72:A1:67:BF:CF:A0:04:9D:39:D4:0C:44:02:F4:60:57:50:2E:E3:B5",
+        "99:59:11:6C:6C:D8:88:D3:C2:1C:87:38:BA:8C:B5:FB:51:4E:74:B9:66:74:4C:82:F8:D5:A0:5F:2B:18:82:DA"
+      ]
+    }
+  }
+]
